@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Layout na prática</title>
+    <style>
+
+        div.container {
+            border: 3px solid blue;
+            display: grid;
+            grid-template-rows: 1fr 2fr 1fr; /*Grid Explícito*/
+            grid-template-columns: 3fr repeat(2, 1fr); /*Divisão em fração*/
+            grid-auto-flow: row;
+            grid-auto-rows: 80px; /*Grid Implícito*/
+            grid-auto-columns: 120px;
+            gap: 10px;
+            place-items: normal normal;
+            place-content: normal normal;
+        }
+
+        div.container2 {
+            border: 3px solid blue;
+            display: grid;
+            grid-template: repeat(3, 100px) / repeat(4, 1fr);
+            gap: 5px;
+        }
+
+
+        div.item1 {
+            border: 3px solid red;
+            background-color: blue;
+            padding: 5px;
+            grid-row-start: 1;
+            grid-row-end: 2;
+            grid-column-start: 1;
+            grid-column-end: 5;
+            
+        }
+        div.item2 {
+            border: 3px solid red;
+            background-color: rgb(228, 231, 30);
+            padding: 5px;
+            grid-row-start: 2;
+            grid-row-end: 4;
+            grid-column-start: 1;
+            grid-column-end: 3;
+            
+        }
+        div.item3 {
+            border: 3px solid red;
+            background-color: chartreuse;
+            padding: 5px;
+            grid-row-start: 2;
+            grid-row-end: 4;
+            grid-column-start: 3;
+            grid-column-end: 5;            
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="item">A</div>
+        <div class="item">B</div>
+        <div class="item">C</div>
+        <div class="item">D</div>
+        <div class="item">E</div>
+        <div class="item">F</div>
+        <div class="item">G</div>
+        <div class="item">H</div>
+        <div class="item">I</div>
+        <div class="item">J</div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="container2">
+        <div class="item1">A</div>
+        <div class="item2">B</div>
+        <div class="item3">C</div>
+    </div>
+</body>
+</html>

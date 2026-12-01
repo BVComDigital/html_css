@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Layout na prática</title>
+    <style>
+
+        div.container {
+            border: 3px solid black;
+            display: grid;
+            padding: 5px;
+            width: 100%;
+            height: 100vh;
+            grid-template-rows: 2fr 1fr 6fr 1fr;
+            grid-template-columns: 2fr 1fr;
+            gap: 5px;
+        }
+
+
+
+        div.topo {
+            border: 3px solid red;
+            background-color: blue;
+            padding: 5px;
+            grid-row-start: 1;
+            grid-row-end: 2; 
+            grid-column-start: 1;
+            grid-column-end: 3;
+            
+        }
+        div.menu {
+            border: 3px solid red;
+            background-color: rgb(228, 231, 30);
+            padding: 5px;
+            grid-row: 2 / 3;
+            grid-column: 1 / 3;
+            
+        }
+        div.principal{
+            border: 3px solid red;
+            background-color: chartreuse;
+            padding: 5px;
+            grid-area: 3 / 1 / 4 / 2; /* row start / column star / row end / column end */
+
+        }
+
+        div.secundario {
+            border: 3px solid purple;
+            background-color: brown;
+            padding: 5px;
+            grid-area: 3 / 2 / 4 / 3;
+        }
+
+        div.rodape {
+            border: 3px solid purple;
+            background-color: rgb(165, 42, 134);
+            padding: 5px;
+            grid-area: 4 / 1 / 5 / 3;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="topo">A</div>
+        <div class="menu">B</div>
+        <div class="principal">C</div>
+        <div class="secundario">D</div>
+        <div class="rodape">E</div>
+    </div>
+</body>
+</html>
